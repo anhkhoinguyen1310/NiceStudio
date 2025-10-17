@@ -5,6 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Menu, ChevronDown } from 'lucide-react'
 import DropdownMenu from '@/components/features/DropdownMenu'
+import { useAuth } from '@/context/AuthContext'
 
 const navigationItems = [
     {
@@ -48,6 +49,7 @@ export default function Header() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
     const [activeDropdown, setActiveDropdown] = useState<string | null>(null)
     const [timeoutId, setTimeoutId] = useState<NodeJS.Timeout | null>(null)
+    const { isLoggedIn } = useAuth()
 
     const handleMouseEnter = useCallback((label: string) => {
         if (timeoutId) clearTimeout(timeoutId)
@@ -100,6 +102,13 @@ export default function Header() {
                                 )}
                             </div>
                         ))}
+                        {isLoggedIn && (
+                            <div className="relative group">
+                                <Link href="/admin" className="hover:text-gray-300 transition-colors">
+                                    Admin
+                                </Link>
+                            </div>
+                        )}
                     </div>
 
                     {/* Mobile Menu Button */}
@@ -138,6 +147,17 @@ export default function Header() {
                                     </div>
                                 </div>
                             ))}
+                            {isLoggedIn && (
+                                <div className="py-2">
+                                    <Link
+                                        href="/admin"
+                                        className="block py-2 text-black hover:bg-gray-800 hover:text-white transition-colors"
+                                        onClick={() => setMobileMenuOpen(false)}
+                                    >
+                                        Admin
+                                    </Link>
+                                </div>
+                            )}
                         </div>
                     </div>
                 )}

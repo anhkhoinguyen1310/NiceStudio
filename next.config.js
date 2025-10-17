@@ -8,8 +8,14 @@ const nextConfig = {
                 port: '',
                 pathname: '/**',
             },
+            {
+                protocol: 'https',
+                hostname: 'nicestudio-assets.s3.us-east-1.amazonaws.com',
+                port: '',
+                pathname: '/**',
+            },
         ],
     },
 }
 
-module.exports = nextConfig 
+module.exports = nextConfig
