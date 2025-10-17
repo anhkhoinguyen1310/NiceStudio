@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { Montserrat } from 'next/font/google'
 import './globals.css'
 import Header from '@/components/layout/Header'
+import { AuthProvider } from '@/context/AuthContext'
 
 const montserrat = Montserrat({ subsets: ['latin'] })
 
@@ -31,11 +32,13 @@ export default function RootLayout({
     return (
         <html lang="en">
             <body className={`${montserrat.className} bg-white/40 text-white min-h-screen`}>
-                <Header />
-                <main>
-                    {children}
-                </main>
+                <AuthProvider>
+                    <Header />
+                    <main>
+                        {children}
+                    </main>
+                </AuthProvider>
             </body>
         </html>
     )
-} 
+}

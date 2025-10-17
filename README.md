@@ -1,1 +1,1 @@
-# NiceStudio
+# document the flow of the project
